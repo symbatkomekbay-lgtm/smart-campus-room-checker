@@ -52,7 +52,12 @@ export function validateRequest(req: BookingRequest, now: number): string[] {
   if (length <= 0) {
     problems.push('End time must be later than start time.');
   } else if (length > MAX_MINUTES) {
-    problems.push(`Duration must be at most ${MAX_MINUTES} minutes.`);
+    const over = length - MAX_MINUTES;
+    const latestEnd = toClock(req.start + MAX_MINUTES);
+    problems.push(
+      `Duration is ${length} minutes, which is ${over} minute${over === 1 ? '' : 's'} over the ` +
+        `${MAX_MINUTES}-minute limit. Choose an end time no later than ${latestEnd}.`
+    );
   }
   return problems;
 }
