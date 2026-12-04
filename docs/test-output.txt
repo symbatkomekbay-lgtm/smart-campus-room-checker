@@ -1,0 +1,18 @@
+== availability.test.ts
+  ✓ clock helpers > formats and parses times
+  ✓ AC1: start in the future > rejects a start in the past
+  ✓ AC2: duration > accepts 60 minutes on a free slot
+  ✓ AC2: duration > rejects more than 120 minutes
+  ✓ AC3: overlap > rejects a request that overlaps a booking
+  ✓ AC4: blocked room > rejects every request in a blocked room
+  ✓ AC5: no mutation > leaves bookings unchanged
+Tests: 7 passed, 0 failed
+== duration-limit.test.ts
+  ✓ duration boundary (AC2, AC6) > 0 minutes is rejected
+  ✓ duration boundary (AC2, AC6) > exactly 120 minutes is available
+  ✓ duration boundary (AC2, AC6) > 121 minutes shows the clear message with the latest valid end time
+  ✓ unchanged behaviour (AC3, AC4, AC5) > overlap is still unavailable
+  ✓ unchanged behaviour (AC3, AC4, AC5) > blocked room is still unavailable
+  ✓ unchanged behaviour (AC3, AC4, AC5) > adjacent interval touching both neighbours is available
+  ✓ unchanged behaviour (AC3, AC4, AC5) > bookings are unchanged after checks
+Tests: 7 passed, 0 failed
